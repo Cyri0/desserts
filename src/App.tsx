@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react"
 import DessertCard from "./components/DessertCard"
+import { getDesserts } from "./services/DessertServices"
 
 export type Dessert = {
   image: {
@@ -17,17 +18,20 @@ const App = () => {
   const [desserts, setDesserts] = useState<Dessert[]>([])
 
   useEffect(()=>{
-    fetch("/data.json")
-    .then(res => res.json())
-    .then(data => {
+    getDesserts().then(data => {
       setDesserts(data)
     })
   }, [])
 
   return (
-    <div>
-      { desserts.map(dessert => <DessertCard {...dessert} />) }
-    </div>
+    <main>
+      <section className="dessertsWrapper">
+        { desserts.map(dessert => <DessertCard {...dessert} />) }
+      </section>
+      <section>
+        <h1>Your Cart (0)</h1>
+      </section>
+    </main>
   )
 }
 
