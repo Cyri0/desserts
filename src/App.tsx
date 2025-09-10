@@ -1,25 +1,32 @@
+import { useEffect, useState } from "react"
 import DessertCard from "./components/DessertCard"
 
+export type Dessert = {
+  image: {
+    thumbnail: string,
+    mobile: string,
+    tablet: string,
+    desktop: string
+  },
+  name: string,
+  category: string,
+  price: number
+}
+
 const App = () => {
+  const [desserts, setDesserts] = useState<Dessert[]>([])
+
+  useEffect(()=>{
+    fetch("/data.json")
+    .then(res => res.json())
+    .then(data => {
+      setDesserts(data)
+    })
+  }, [])
+
   return (
     <div>
-      <DessertCard 
-        category='Cake' 
-        name='Chocolate Cake'
-        price={10}
-      />
-
-      <DessertCard
-        category='Tiramisu' 
-        name='Classic Tiramisu'
-        price={5.5}
-      />
-
-      <DessertCard
-        category='Muffin' 
-        name='Strawberry Muffin'
-        price={2.5}      
-      />
+      { desserts.map(dessert => <DessertCard {...dessert} />) }
     </div>
   )
 }

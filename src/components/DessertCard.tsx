@@ -1,16 +1,10 @@
+import type { Dessert } from '../App'
 import AddToCartBtn from './AddToCartBtn'
-
-type Dessert = {
-    name: string;
-    img?: string;
-    category: string;
-    price: number;
-}
 
 const DessertCard = (props: Dessert) => {
   return (
     <div className='dessertCard'>
-        <img src={props.img} alt="" />
+        <img src={props.image.desktop} alt="" />
         <AddToCartBtn/>
         <h2 className='category'>{props.category}</h2>
         <h1 className='dessertName'>{props.name}</h1>
