@@ -1,19 +1,20 @@
-import { useState } from "react"
-
-const AddToCartBtn = () => {
-  const [count, setCount] = useState(0)
-
+const AddToCartBtn = (props:{
+  count: number,
+  increase: ()=>void,
+  decrease: ()=>void,
+}) => {
+  
   return (
     <>
     {
-        count == 0 ?
-        <div className="addBtn" onClick={()=>setCount(count + 1)}>
+        props.count == 0 ?
+        <div className="addBtn" onClick={props.increase}>
             🛒 Add to Cart
         </div> :
         <div className="addBtn active">
-            <button onClick={()=>setCount(count - 1)}>-</button>
-            {count}
-            <button onClick={()=>setCount(count + 1)}>+</button>
+            <button onClick={props.decrease}>-</button>
+            {props.count}
+            <button onClick={props.increase}>+</button>
         </div>
     }
     </>

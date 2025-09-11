@@ -1,7 +1,7 @@
-import { useEffect, useState } from "react"
+import { createContext, useEffect, useState } from "react"
 import DessertCard from "./components/DessertCard"
 import { getDesserts } from "./services/DessertServices"
-import Parent from "./components/Parent"
+import Cart from "./components/Cart"
 
 export type Dessert = {
   image: {
@@ -15,8 +15,20 @@ export type Dessert = {
   price: number
 }
 
+type CartContextType = {
+  addToCart: (d:Dessert) => void,
+  inCart: Dessert[]
+}
+
+export const CartContext = createContext<CartContextType>({
+  addToCart:()=>{},
+  inCart:[]
+})
+
 const App = () => {
   const [desserts, setDesserts] = useState<Dessert[]>([])
+
+  const [inCart, setInCart] = useState<Dessert[]>([])
 
   useEffect(()=>{
     getDesserts().then(data => {
@@ -24,16 +36,22 @@ const App = () => {
     })
   }, [])
 
+  const putToCart = (dessert:Dessert) => {
+    setInCart(prev => [...prev, dessert])
+  }
+
   return (
+    <CartContext.Provider value={
+      {addToCart: putToCart,
+       inCart: inCart
+      }}>
     <main>
       <section className="dessertsWrapper">
         { desserts.map(dessert => <DessertCard {...dessert} />) }
       </section>
-      <section>
-        <h1>Your Cart (0)</h1>
-        <Parent/>
-      </section>
+      <Cart />
     </main>
+    </CartContext.Provider>
   )
 }
 
