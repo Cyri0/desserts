@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react"
 import DessertCard from "./components/DessertCard"
 import { getDesserts } from "./services/DessertServices"
+import Parent from "./components/Parent"
 
 export type Dessert = {
   image: {
@@ -30,6 +31,7 @@ const App = () => {
       </section>
       <section>
         <h1>Your Cart (0)</h1>
+        <Parent/>
       </section>
     </main>
   )
